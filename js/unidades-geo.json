@@ -63,22 +63,13 @@
   "fonte": "Alto de Santana, São Paulo, SP, Brasil"
  },
  {
-  "bairro": "Anália Franco",
-  "cidade": "São Paulo",
-  "uf": "SP",
-  "breve": false,
-  "lat": -23.563473,
-  "lng": -46.559702,
-  "fonte": "Anália Franco, São Paulo, SP, Brasil"
- },
- {
   "bairro": "Panamby",
   "cidade": "São Paulo",
   "uf": "SP",
   "breve": false,
-  "lat": -22.950199,
-  "lng": -47.034669,
-  "fonte": "Panamby, São Paulo, SP, Brasil"
+  "lat": -23.623611,
+  "lng": -46.725278,
+  "fonte": "Parque Panamby, São Paulo, SP, Brasil"
  },
  {
   "bairro": "Perdizes",
@@ -88,15 +79,6 @@
   "lat": -23.53793,
   "lng": -46.68067,
   "fonte": "Perdizes, São Paulo, SP, Brasil"
- },
- {
-  "bairro": "Portal do Morumbi",
-  "cidade": "São Paulo",
-  "uf": "SP",
-  "breve": false,
-  "lat": -23.615067,
-  "lng": -46.742246,
-  "fonte": "Portal do Morumbi, São Paulo, SP, Brasil"
  },
  {
   "bairro": "Shopping Eldorado",
@@ -144,15 +126,6 @@
   "fonte": "Anchieta, Belo Horizonte, MG, Brasil"
  },
  {
-  "bairro": "Buritis",
-  "cidade": "Belo Horizonte",
-  "uf": "MG",
-  "breve": false,
-  "lat": -19.976579,
-  "lng": -43.967416,
-  "fonte": "Buritis, Belo Horizonte, MG, Brasil"
- },
- {
   "bairro": "Centro",
   "cidade": "Governador Valadares",
   "uf": "MG",
@@ -160,6 +133,24 @@
   "lat": -18.854346,
   "lng": -41.94686,
   "fonte": "Centro, Governador Valadares, MG, Brasil"
+ },
+ {
+  "bairro": "Rio de Janeiro",
+  "cidade": "Rio de Janeiro",
+  "uf": "RJ",
+  "breve": true,
+  "lat": -22.906847,
+  "lng": -43.172897,
+  "fonte": "Rio de Janeiro, RJ, Brasil"
+ },
+ {
+  "bairro": "Macaé",
+  "cidade": "Macaé",
+  "uf": "RJ",
+  "breve": true,
+  "lat": -22.376822,
+  "lng": -41.786936,
+  "fonte": "Macaé, RJ, Brasil"
  },
  {
   "bairro": "Shopping Eusébio",
@@ -295,15 +286,6 @@
   "lat": -17.790519,
   "lng": -50.912121,
   "fonte": "Centro, Rio Verde, GO, Brasil"
- },
- {
-  "bairro": "Tiradentes",
-  "cidade": "Campo Grande",
-  "uf": "MS",
-  "breve": false,
-  "lat": -20.479092,
-  "lng": -54.571967,
-  "fonte": "Tiradentes, Campo Grande, MS, Brasil"
  },
  {
   "bairro": "Asa Sul",

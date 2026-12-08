@@ -24,12 +24,13 @@
   var VIOLET_400 = '#A78BFA';
 
   var idGrad = 0;
-  function pino(corA, corB, tracejado, qtd) {
+  // dx/dy: deslocamento em px do desenho, para abrir pinos sobrepostos (ver afasta)
+  function pino(corA, corB, tracejado, dx, dy) {
     var gid = 'amopin' + (++idGrad);
+    dx = dx || 0; dy = dy || 0;
     return L.divIcon({
       className: 'umark',
       html:
-        (qtd ? '<b class="umark__n">' + qtd + '</b>' : '') +
         '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">' +
         '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">' +
         '<stop offset="0%" stop-color="' + corA + '"/>' +
@@ -39,8 +40,8 @@
         (tracejado ? ' stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2"' : ' stroke="#fff" stroke-width="1.6"') +
         '/><circle cx="12" cy="10" r="3.4" fill="#fff"/></svg>',
       iconSize: [30, 30],
-      iconAnchor: [15, 28],
-      popupAnchor: [0, -26],
+      iconAnchor: [15 - dx, 28 - dy],
+      popupAnchor: [dx, -26 + dy],
     });
   }
 
@@ -107,45 +108,43 @@
         title: nome,
       }).addTo(mapa);
       m.bindPopup(popup(u));
-      m._amo = { nome: nome, icone: m.options.icon, grupo: null };
-      // pino de grupo: em vez do balão de uma unidade só, aproxima até separar
-      m.on('click', function () {
-        if (!m._amo.grupo) return;
-        m.closePopup();
-        mapa.fitBounds(L.featureGroup(m._amo.grupo).getBounds(), { padding: [70, 70], maxZoom: ZOOM_SEPARA });
-      });
+      m._amo = { breve: u.breve, desloc: '0,0' };
       marcadores.push(m);
     });
 
     /* Unidades da mesma cidade caem uma em cima da outra no zoom do Brasil, e
-       quem passa o cursor só enxerga a de cima. Pinos a menos de RAIO px viram
-       um só, com a quantidade e o nome de todas; refaz a cada zoom. */
-    var RAIO = 30, ZOOM_SEPARA = 16, iconesGrupo = {};
-    function agrupa() {
-      var separa = mapa.getZoom() >= ZOOM_SEPARA;  // perto o bastante: nunca agrupa
+       quem olha só enxerga a de cima. Sem juntar em um pino só (cada unidade
+       precisa aparecer): pinos a menos de RAIO px se abrem em roda em volta do
+       ponto médio, na ordem em que estão no mapa. Refaz a cada zoom; quando já
+       estão longe o bastante, cada um volta para o lugar exato. */
+    var RAIO = 26, PASSO = 16;  // PASSO < largura do pino (30px): encostam, mas cada ponta aparece
+    function afasta() {
       var pts = marcadores.map(function (m) { return mapa.latLngToLayerPoint(m.getLatLng()); });
-      var usado = [];
-      marcadores.forEach(function (lider, i) {
-        if (usado[i]) return;
-        var grupo = [lider];
-        for (var j = i + 1; j < marcadores.length && !separa; j++) {
-          if (!usado[j] && pts[i].distanceTo(pts[j]) < RAIO) { usado[j] = true; grupo.push(marcadores[j]); }
+      var visto = [];
+      pts.forEach(function (p0, i) {
+        if (visto[i]) return;
+        var grupo = [i]; visto[i] = true;
+        // vizinho de vizinho também entra, senão duas rodas se sobrepõem
+        for (var g = 0; g < grupo.length; g++) {
+          for (var j = 0; j < pts.length; j++) {
+            if (!visto[j] && pts[grupo[g]].distanceTo(pts[j]) < RAIO) { visto[j] = true; grupo.push(j); }
+          }
         }
-        var varios = grupo.length > 1;
-        grupo.forEach(function (m, k) {
-          m._amo.grupo = varios ? grupo : null;
-          if (k > 0) { mapa.removeLayer(m); return; }   // só o líder fica visível
-          m.options.title = !varios ? m._amo.nome
-            : grupo.length + ' unidades' +
-              // lista os nomes enquanto cabem num balão; acima disso, só a contagem
-              (grupo.length <= 6 ? ': ' + grupo.map(function (g) { return g._amo.nome; }).join(' · ') : ' nesta região') +
-              ' (clique para aproximar)';
-          m.setIcon(varios
-            ? (iconesGrupo[grupo.length] = iconesGrupo[grupo.length] || pino(VIOLET_600, INDIGO_GRAD, false, grupo.length))
-            : m._amo.icone);
-          if (!mapa.hasLayer(m)) m.addTo(mapa);
-          // o setIcon reaproveita o elemento e não reescreve o title
-          if (m._icon) { m._icon.title = m.options.title; m._icon.setAttribute('aria-label', m.options.title); }
+        var n = grupo.length, cx = 0, cy = 0;
+        grupo.forEach(function (k) { cx += pts[k].x / n; cy += pts[k].y / n; });
+        var ang = function (k) { return Math.atan2(pts[k].y - cy, pts[k].x - cx); };
+        grupo.sort(function (a, b) { return ang(a) - ang(b); });
+        var r = n > 1 ? Math.max(13, PASSO * n / (2 * Math.PI)) : 0;
+        var a0 = n > 1 ? ang(grupo[0]) : 0;
+        grupo.forEach(function (k, q) {
+          var a = a0 + 2 * Math.PI * q / n, m = marcadores[k];
+          var dx = n > 1 ? Math.round(cx + r * Math.cos(a) - pts[k].x) : 0;
+          var dy = n > 1 ? Math.round(cy + r * Math.sin(a) - pts[k].y) : 0;
+          if (m._amo.desloc === dx + ',' + dy) return;
+          m._amo.desloc = dx + ',' + dy;
+          m.setIcon(m._amo.breve
+            ? pino(VIOLET_400, VIOLET_400, true, dx, dy)
+            : pino(VIOLET_600, INDIGO_GRAD, false, dx, dy));
         });
       });
     }
@@ -155,8 +154,8 @@
     } else {
       mapa.setView([-15.78, -47.93], 4);
     }
-    mapa.on('zoomend', agrupa);
-    agrupa();
+    mapa.on('zoomend', afasta);
+    afasta();
 
     // o mapa só ganha altura depois do CSS: recalcula para não ficar cinza
     setTimeout(function () { mapa.invalidateSize(); }, 250);

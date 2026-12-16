@@ -31,12 +31,10 @@
   <!-- End Google Tag Manager -->
 
   <!-- Microsoft Clarity (projeto y81gkwgitf)
-       A tag em si NAO e colada aqui: ela entra pelo GTM, se o conteiner a tiver. Duas
-       copias do mesmo projeto contariam a mesma sessao duas vezes.
-       O que fazemos aqui e declarar a fila do clarity() antes de o GTM subir e
-       ja empilhar a escolha de cookies. O snippet oficial reaproveita um
-       window.clarity existente, entao o Clarity nasce sabendo se pode gravar —
-       sem isto ele ignoraria o banner e gravaria _clck/_clsk sem aceite. -->
+       A tag entra AQUI desde dez/2026: o conteiner GTM-KSHK7FG nao a tem. Nao
+       colocar o Clarity tambem no GTM — duas copias contariam cada sessao duas vezes.
+       A fila do clarity() e declarada antes da tag e ja empilha a escolha de
+       cookies: sem aceite, o Clarity mede sem gravar _clck/_clsk. -->
   <script type="text/javascript">
     window.clarity = window.clarity || function () {
       (window.clarity.q = window.clarity.q || []).push(arguments);
@@ -44,6 +42,9 @@
     if (amoConsentEstado === 'granted') window.clarity('consent');
     else window.clarity('consent', false);
   </script>
+  <script async src="https://www.clarity.ms/tag/y81gkwgitf"></script>
+  <!-- Vercel Web Analytics: sem cookies, nao depende do banner -->
+  <script defer src="/_vercel/insights/script.js"></script>
 
   <title>Amo Vacinas — Cuidado que vai do nascer até a vida adulta</title>
   <meta name="description" content="Amo Vacinas: clínicas de vacinação humanizada para toda a família. Reserve sua vacina da gripe 2026, conheça nossos planos e encontre a unidade mais próxima de você." />

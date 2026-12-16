@@ -13,7 +13,8 @@
   var MAX_QTY = 10;
 
   /* ---------- Catálogo (fonte única de verdade) ----------
-     pn = preço normal · pc = preço Clube AMO (null = confirmar no atendimento) */
+     pn = preço normal · pc = preço Clube AMO (null = confirmar no atendimento)
+     pde = opcional, promoção para todos: mostra "de {pde}" riscado acima do pn */
   var CATS = {
     bebes: 'Bebês',
     criancas: 'Crianças',
@@ -25,7 +26,7 @@
     produtos: 'Produto',
   };
   var CATALOG = [
-    { id: 'influenza4', nome: 'Influenza quadrivalente', desc: 'Proteção anual contra a gripe para toda a família.', doses: 'Dose anual', pn: 189, pc: 129, cats: ['bebes', 'criancas', 'adolescentes', 'adultos', 'gestantes'] },
+    { id: 'influenza4', nome: 'Influenza quadrivalente', desc: 'Proteção anual contra a gripe para toda a família.', doses: 'Dose anual', pde: 149.9, pn: 99, pc: 99, cats: ['bebes', 'criancas', 'adolescentes', 'adultos', 'gestantes'] },  // promoção Gripe 2027 (dez/2026); antes pn 189 · pc 129
     { id: 'influenza-hd', nome: 'Influenza high dose 60+', desc: 'Gripe com dose reforçada, desenvolvida para 60+.', doses: 'Dose anual', pn: 399, pc: 379, cats: ['idosos'] },
     { id: 'hexavalente', nome: 'Hexavalente acelular', desc: 'Difteria, tétano, coqueluche, pólio, hepatite B e Hib.', doses: '3 doses', pn: 399, pc: 369, porDose: true, cats: ['bebes'] },
     { id: 'pentavalente', nome: 'Pentavalente acelular', desc: 'Difteria, tétano, coqueluche, pólio e Hib.', doses: '2 doses + reforço', pn: 379, pc: 349, porDose: true, cats: ['bebes'] },
@@ -239,17 +240,18 @@
      número principal. Devolve o selo da economia SEM anexá-lo: quem chama
      decide onde ele cabe, porque no card de vacina ele não tem largura
      suficiente ao lado do botão "Adicionar". */
-  function fillPrices(box, pn, pc, ns) {
+  function fillPrices(box, pn, pc, ns, pde) {
     box.textContent = '';
     var economia = pn - pc;
+    var promo = economia <= 0 && pde > pn;   // promoção para todos, sem clube
 
-    if (economia > 0) {
+    if (economia > 0 || promo) {
       var base = document.createElement('span');
       base.className = ns + '__base';
       var lab = document.createElement('em');
-      lab.textContent = 'sem clube';
+      lab.textContent = promo ? 'de' : 'sem clube';
       var old = document.createElement('s');
-      old.textContent = fmt(pn);
+      old.textContent = fmt(promo ? pde : pn);
       base.appendChild(lab);
       base.appendChild(old);
       box.appendChild(base);
@@ -277,7 +279,7 @@
       box.appendChild(only);
       return { box: box, badge: null };
     }
-    var badge = fillPrices(box, p.pn, p.pc, 'lprod');
+    var badge = fillPrices(box, p.pn, p.pc, 'lprod', p.pde);
 
     /* Vacina de esquema múltiplo: o preço é de UMA dose. Sem este rótulo,
        um valor alto ao lado de "2 doses" na descrição se lê como o esquema
@@ -431,11 +433,14 @@
         if (p.pn == null) {
           pr2.textContent = 'Valor no atendimento';
         } else {
-          var s2 = document.createElement('s');
-          s2.textContent = fmt(p.pn);
+          var clube2 = p.pc < p.pn;  // sem desconto de clube: promoção "de pde por pn", se houver
+          if (clube2 || p.pde > p.pn) {
+            var s2 = document.createElement('s');
+            s2.textContent = fmt(clube2 ? p.pn : p.pde);
+            pr2.appendChild(s2);
+          }
           var c2 = document.createElement('b');
-          c2.textContent = 'Clube ' + fmt(p.pc);
-          pr2.appendChild(s2);
+          c2.textContent = clube2 ? 'Clube ' + fmt(p.pc) : (p.pde > p.pn ? 'por ' : '') + fmt(p.pn);
           pr2.appendChild(c2);
         }
         info2.appendChild(nm2);
@@ -754,7 +759,7 @@
       var nm = document.createElement('strong');
       nm.textContent = r.nome;
       var ds = document.createElement('small');
-      ds.textContent = r.pn == null ? 'Valor no atendimento' : fmt(r.pn) + ' · Clube ' + fmt(r.pc);
+      ds.textContent = r.pn == null ? 'Valor no atendimento' : fmt(r.pn) + (r.pc < r.pn ? ' · Clube ' + fmt(r.pc) : '');
       info.appendChild(nm);
       info.appendChild(ds);
 

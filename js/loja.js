@@ -31,25 +31,25 @@
     { id: 'hexavalente', nome: 'Hexavalente acelular', desc: 'Difteria, tétano, coqueluche, pólio, hepatite B e Hib.', doses: '3 doses', pn: 399, pc: 369, porDose: true, cats: ['bebes'] },
     { id: 'pentavalente', nome: 'Pentavalente acelular', desc: 'Difteria, tétano, coqueluche, pólio e Hib.', doses: '2 doses + reforço', pn: 379, pc: 349, porDose: true, cats: ['bebes'] },
     { id: 'rotavirus', nome: 'Rotavírus pentavalente', desc: 'Gastroenterites causadas por rotavírus.', doses: '3 doses (oral)', pn: 399, pc: 379, porDose: true, cats: ['bebes'] },
-    { id: 'vsr-beyfortus', nome: 'VSR — Beyfortus', desc: 'Anticorpo monoclonal contra o vírus sincicial respiratório.', doses: 'Dose única', pn: 5199, pc: 3999, cats: ['bebes'] },
+    { id: 'vsr-beyfortus', nome: 'VSR (Beyfortus)', desc: 'Anticorpo monoclonal contra o vírus sincicial respiratório.', doses: 'Dose única', pn: 5199, pc: 3999, cats: ['bebes'] },
     { id: 'men-acwy', nome: 'Meningocócica ACWY', desc: 'Meningites dos tipos A, C, W e Y.', doses: '1 a 2 doses', pn: 529, pc: 489, porDose: true, cats: ['bebes', 'criancas', 'adolescentes', 'adultos'] },
-    { id: 'men-b', nome: 'Meningocócica B', desc: 'Meningite do tipo B — única disponível no Brasil.', doses: '2 a 4 doses', pn: 849, pc: 829, porDose: true, cats: ['bebes', 'criancas', 'adolescentes'] },
+    { id: 'men-b', nome: 'Meningocócica B', desc: 'Meningite do tipo B. Única disponível no Brasil.', doses: '2 a 4 doses', pn: 849, pc: 829, porDose: true, cats: ['bebes', 'criancas', 'adolescentes'] },
     { id: 'pneumo15', nome: 'Pneumocócica 15V', desc: 'Pneumonias e doenças pneumocócicas (15 sorotipos).', doses: '3 + reforço', pn: 479, pc: 439, porDose: true, cats: ['bebes', 'criancas', 'idosos'] },
     { id: 'pneumo20', nome: 'Pneumocócica 20V', desc: 'Cobertura ampliada: 20 sorotipos pneumocócicos.', doses: '3 + reforço', pn: 729, pc: 699, porDose: true, cats: ['bebes', 'adultos', 'idosos'] },
     { id: 'triplice', nome: 'Tríplice viral', desc: 'Sarampo, caxumba e rubéola.', doses: '2 doses', pn: 169, pc: 139, porDose: true, cats: ['criancas', 'adolescentes', 'adultos'] },
     { id: 'varicela', nome: 'Varicela', desc: 'Catapora.', doses: '2 doses', pn: 349, pc: 319, porDose: true, cats: ['criancas', 'adolescentes', 'adultos'] },
-    { id: 'qdenga', nome: 'Qdenga — Dengue', desc: 'Vacina tetravalente contra a dengue.', doses: '2 doses', pn: 679, pc: 629, porDose: true, cats: ['criancas', 'adolescentes', 'adultos'] },
+    { id: 'qdenga', nome: 'Qdenga (dengue)', desc: 'Vacina tetravalente contra a dengue.', doses: '2 doses', pn: 679, pc: 629, porDose: true, cats: ['criancas', 'adolescentes', 'adultos'] },
     { id: 'hep-a', nome: 'Hepatite A pediátrica', desc: 'Proteção contra a hepatite A para bebês e crianças.', doses: '2 doses', pn: 199, pc: 179, porDose: true, cats: ['bebes', 'criancas'] },
     { id: 'hep-a-ad', nome: 'Hepatite A adulto', desc: 'Proteção contra a hepatite A para adultos.', doses: '2 doses', pn: 299, pc: 279, porDose: true, cats: ['adultos'] },
     { id: 'hep-b', nome: 'Hepatite B', desc: 'Proteção contra a hepatite B. Primeira dose ao nascer.', doses: 'Conforme esquema', pn: 199, pc: 99, porDose: true, cats: ['bebes', 'adultos'] },
-    { id: 'hep-ab', nome: 'Hepatite A + B — Twinrix', desc: 'Proteção combinada contra as hepatites A e B.', doses: '3 doses', pn: 439, pc: 399, porDose: true, cats: ['adolescentes', 'adultos'] },
-    { id: 'hpv9', nome: 'HPV nonavalente — Gardasil 9', desc: 'Proteção contra 9 tipos de HPV.', doses: '2 a 3 doses', pn: 1329, pc: 1249, porDose: true, cats: ['criancas', 'adolescentes', 'adultos'] },
-    { id: 'dtpa', nome: 'dTpa', desc: 'Difteria, tétano e coqueluche — reforço adulto e gestante.', doses: '1 dose (reforço)', pn: 299, pc: 239, cats: ['adolescentes', 'adultos', 'gestantes'] },
+    { id: 'hep-ab', nome: 'Hepatite A + B (Twinrix)', desc: 'Proteção combinada contra as hepatites A e B.', doses: '3 doses', pn: 439, pc: 399, porDose: true, cats: ['adolescentes', 'adultos'] },
+    { id: 'hpv9', nome: 'HPV nonavalente (Gardasil 9)', desc: 'Proteção contra 9 tipos de HPV.', doses: '2 a 3 doses', pn: 1329, pc: 1249, porDose: true, cats: ['criancas', 'adolescentes', 'adultos'] },
+    { id: 'dtpa', nome: 'dTpa', desc: 'Difteria, tétano e coqueluche. Reforço para adultos e gestantes.', doses: '1 dose (reforço)', pn: 299, pc: 239, cats: ['adolescentes', 'adultos', 'gestantes'] },
     { id: 'dtpa-ipv', nome: 'dTpa + IPV', desc: 'Difteria, tétano, coqueluche e poliomielite.', doses: '1 dose (reforço)', pn: 299, pc: 239, cats: ['criancas', 'adolescentes', 'adultos'] },
-    { id: 'febre-amarela', nome: 'Febre amarela — Stamaril', desc: 'Proteção contra a febre amarela.', doses: 'Dose única', pn: 279, pc: 199, cats: ['criancas', 'adolescentes', 'adultos'] },
-    { id: 'zoster', nome: 'Herpes Zóster — Shingrix', desc: 'Herpes zóster (cobreiro) e suas complicações. 50+.', doses: '2 doses', pn: 1259, pc: 1155, porDose: true, cats: ['adultos', 'idosos'] },
-    { id: 'vsr-abrysvo', nome: 'VSR — Abrysvo', desc: 'Vírus sincicial respiratório. Indicação a partir dos 18 anos, incluindo gestantes.', doses: 'Dose única', pn: 2299, pc: 1599, cats: ['gestantes', 'adultos', 'idosos'] },
-    { id: 'vsr-arexvy', nome: 'VSR — Arexvy', desc: 'Vírus sincicial respiratório para 60+.', doses: '1 a 2 doses', pn: 2099, pc: 1899, porDose: true, cats: ['idosos'] },
+    { id: 'febre-amarela', nome: 'Febre amarela (Stamaril)', desc: 'Proteção contra a febre amarela.', doses: 'Dose única', pn: 279, pc: 199, cats: ['criancas', 'adolescentes', 'adultos'] },
+    { id: 'zoster', nome: 'Herpes Zóster (Shingrix)', desc: 'Herpes zóster (cobreiro) e suas complicações. 50+.', doses: '2 doses', pn: 1259, pc: 1155, porDose: true, cats: ['adultos', 'idosos'] },
+    { id: 'vsr-abrysvo', nome: 'VSR (Abrysvo)', desc: 'Vírus sincicial respiratório. Indicação a partir dos 18 anos, incluindo gestantes.', doses: 'Dose única', pn: 2299, pc: 1599, cats: ['gestantes', 'adultos', 'idosos'] },
+    { id: 'vsr-arexvy', nome: 'VSR (Arexvy)', desc: 'Vírus sincicial respiratório para 60+.', doses: '1 a 2 doses', pn: 2099, pc: 1899, porDose: true, cats: ['idosos'] },
     { id: 'rhogan', nome: 'Rhogan', desc: 'Imunoglobulina anti-Rh para gestantes.', doses: 'Conforme indicação', pn: 549, pc: 509, porDose: true, cats: ['gestantes'] },
   ];
 
@@ -74,17 +74,17 @@
   /* ---------- Pacotes PPV (Plano de Vacinação Programado) ----------
      Pacotes de bebê têm variante de Pneumocócica: 15V ou 20V. */
   var PPV = [
-    { id: 'ppv-amor', nome: 'PPV Amor', publico: 'Bebê · 2 a 6 meses', doses: 14, icone: 'assets/mascote-bebe.webp', destaque: null, pneumo: true, itens: ['Hexavalente acelular — 2 doses', 'Rotavírus pentavalente — 3 doses', 'Pneumocócica conjugada — 3 doses', 'Meningocócica B — 2 doses', 'Meningocócica ACWY — 2 doses', 'Pentavalente acelular — 1 dose'], precos: { p15: [6567, 6177], p20: [7317, 6957] } },
-    { id: 'ppv-cuidadoso', nome: 'PPV Cuidadoso', publico: 'Bebê · 2 a 9 meses', doses: 16, icone: 'assets/mascote-bebe.webp', destaque: null, pneumo: true, itens: ['Hexavalente acelular — 3 doses', 'Rotavírus pentavalente — 3 doses', 'Pneumocócica conjugada — 3 doses', 'Meningocócica B — 2 doses', 'Meningocócica ACWY — 2 doses', 'Influenza quadrivalente — 1 dose', 'Pentavalente acelular — 2 doses'], precos: { p15: [7224, 6634], p20: [7974, 7414] } },
-    { id: 'ppv-atencioso', nome: 'PPV Atencioso', publico: 'Bebê · 12 a 18 meses', doses: 11, icone: 'assets/mascote-heroi-festa.webp', destaque: null, pneumo: true, itens: ['Pneumocócica reforço — 1 dose', 'Meningocócica ACWY — 1 dose', 'Meningocócica B — 1 dose', 'Tríplice viral — 2 doses', 'Hepatite A — 1 dose', 'Varicela — 2 doses', 'Influenza — 2 doses', 'Pentavalente reforço — 2 doses'], precos: { p15: [3859, 3509], p20: [4109, 3769] } },
-    { id: 'ppv-vip', nome: 'PPV VIP', publico: 'Bebê · 2 a 18 meses', doses: 27, icone: 'assets/mascote-bebe.webp', destaque: 'Mais completo', pneumo: true, itens: ['Hexavalente acelular — 2 doses', 'Rotavírus pentavalente — 3 doses', 'Pneumocócica conjugada — 4 doses', 'Meningocócica B — 3 doses', 'Meningocócica ACWY — 3 doses', 'Influenza quadrivalente — 3 doses', 'Hepatite A pediátrica — 3 doses', 'Tríplice viral — 2 doses', 'Febre amarela — 1 dose', 'Varicela — 2 doses', 'Pentavalente — 2 doses'], precos: { p15: [11083, 10143], p20: [12083, 11183] } },
-    { id: 'ppv-vip-plus', nome: 'PPV VIP Plus', publico: 'Nascimento a 4 anos', doses: 33, icone: 'assets/mascote-heroi-festa.webp', destaque: 'VIP Plus', pneumo: true, itens: ['Hexavalente acelular — 2 doses', 'Rotavírus pentavalente — 3 doses', 'Pneumocócica conjugada — 4 doses', 'Meningocócica B — 3 doses', 'Meningocócica ACWY — 3 doses', 'Influenza quadrivalente — 6 doses', 'Hepatite A pediátrica — 2 doses', 'Febre amarela — 2 doses', 'Varicela — 2 doses', 'dTpa+IPV reforço — 1 dose', 'Hepatite B — 1 dose', 'Pentavalente — 2 doses'], precos: { p15: [12437, 11068], p20: [13437, 12108] } },
-    { id: 'ppv-mamae', nome: 'PPV Mamãe Cuidadosa', publico: 'Gestante', doses: 5, icone: 'assets/mascote-gestante.webp', destaque: null, pneumo: false, itens: ['dTpa — 1 dose', 'Influenza quadrivalente — 1 dose', 'Abrysvo VSR — 1 dose'], precos: { fixo: [2787, 1899] } },
-    { id: 'ppv-papai', nome: 'PPV Papai Cuidadoso', publico: 'Adulto', doses: 5, icone: 'assets/mascote-adulta.webp', destaque: null, pneumo: false, itens: ['dTpa — 1 dose', 'Influenza quadrivalente — 1 dose', 'Febre amarela Stamaril — 1 dose', 'Hepatite A+B Twinrix — 3 doses'], precos: { fixo: [1355, 1135] } },
-    { id: 'ppv-atleta', nome: 'PPV Atleta Saudável', publico: 'Adulto', doses: 15, icone: 'assets/mascote-heroi.webp', destaque: null, pneumo: false, itens: ['dTpa — 1 dose', 'Influenza quadrivalente — 1 dose', 'Febre amarela Stamaril — 1 dose', 'Hepatite A adulto — 2 doses', 'Twinrix Hepatite A+B — 3 doses', 'Tríplice viral — 2 doses', 'Meningocócica B — 2 doses', 'Meningocócica ACWY — 1 dose', 'HPV Gardasil 9 — 3 doses'], precos: { fixo: [6736, 6146] } },
-    { id: 'ppv-hpv', nome: 'PPV HPV Nonavalente', publico: 'Combo 3 doses', doses: 3, icone: 'assets/mascote-heroi.webp', destaque: null, pneumo: false, itens: ['Gardasil 9 HPV — 3 doses'], precos: { fixo: [3987, 3747] } },
-    { id: 'ppv-senior', nome: 'PPV Mais Amor Sênior VIP', publico: '60+', doses: 9, icone: 'assets/mascote-idoso.webp', destaque: null, pneumo: false, itens: ['Influenza quadrivalente — 1 dose', 'Pneumo 20V — 1 dose', 'Meningocócica ACWY — 1 dose', 'dTpa — 1 dose', 'Febre amarela Stamaril — 1 dose', 'Shingrix Herpes Zóster — 2 doses', 'Arexvy VSR — 1 dose'], precos: { fixo: [7081, 6369] } },
-    { id: 'ppv-zoster', nome: 'PPV Combo Zóster', publico: 'Combo 2 doses', doses: 2, icone: 'assets/mascote-idoso.webp', destaque: null, pneumo: false, itens: ['Shingrix Herpes Zóster — 2 doses'], precos: { fixo: [2518, 2310] } },
+    { id: 'ppv-amor', nome: 'PPV Amor', publico: 'Bebê · 2 a 6 meses', doses: 14, icone: 'assets/mascote-bebe.webp', destaque: null, pneumo: true, itens: ['Hexavalente acelular: 2 doses', 'Rotavírus pentavalente: 3 doses', 'Pneumocócica conjugada: 3 doses', 'Meningocócica B: 2 doses', 'Meningocócica ACWY: 2 doses', 'Pentavalente acelular: 1 dose'], precos: { p15: [6567, 6177], p20: [7317, 6957] } },
+    { id: 'ppv-cuidadoso', nome: 'PPV Cuidadoso', publico: 'Bebê · 2 a 9 meses', doses: 16, icone: 'assets/mascote-bebe.webp', destaque: null, pneumo: true, itens: ['Hexavalente acelular: 3 doses', 'Rotavírus pentavalente: 3 doses', 'Pneumocócica conjugada: 3 doses', 'Meningocócica B: 2 doses', 'Meningocócica ACWY: 2 doses', 'Influenza quadrivalente: 1 dose', 'Pentavalente acelular: 2 doses'], precos: { p15: [7224, 6634], p20: [7974, 7414] } },
+    { id: 'ppv-atencioso', nome: 'PPV Atencioso', publico: 'Bebê · 12 a 18 meses', doses: 11, icone: 'assets/mascote-heroi-festa.webp', destaque: null, pneumo: true, itens: ['Pneumocócica reforço: 1 dose', 'Meningocócica ACWY: 1 dose', 'Meningocócica B: 1 dose', 'Tríplice viral: 2 doses', 'Hepatite A: 1 dose', 'Varicela: 2 doses', 'Influenza: 2 doses', 'Pentavalente reforço: 2 doses'], precos: { p15: [3859, 3509], p20: [4109, 3769] } },
+    { id: 'ppv-vip', nome: 'PPV VIP', publico: 'Bebê · 2 a 18 meses', doses: 27, icone: 'assets/mascote-bebe.webp', destaque: 'Mais completo', pneumo: true, itens: ['Hexavalente acelular: 2 doses', 'Rotavírus pentavalente: 3 doses', 'Pneumocócica conjugada: 4 doses', 'Meningocócica B: 3 doses', 'Meningocócica ACWY: 3 doses', 'Influenza quadrivalente: 3 doses', 'Hepatite A pediátrica: 3 doses', 'Tríplice viral: 2 doses', 'Febre amarela: 1 dose', 'Varicela: 2 doses', 'Pentavalente: 2 doses'], precos: { p15: [11083, 10143], p20: [12083, 11183] } },
+    { id: 'ppv-vip-plus', nome: 'PPV VIP Plus', publico: 'Nascimento a 4 anos', doses: 33, icone: 'assets/mascote-heroi-festa.webp', destaque: 'VIP Plus', pneumo: true, itens: ['Hexavalente acelular: 2 doses', 'Rotavírus pentavalente: 3 doses', 'Pneumocócica conjugada: 4 doses', 'Meningocócica B: 3 doses', 'Meningocócica ACWY: 3 doses', 'Influenza quadrivalente: 6 doses', 'Hepatite A pediátrica: 2 doses', 'Febre amarela: 2 doses', 'Varicela: 2 doses', 'dTpa+IPV reforço: 1 dose', 'Hepatite B: 1 dose', 'Pentavalente: 2 doses'], precos: { p15: [12437, 11068], p20: [13437, 12108] } },
+    { id: 'ppv-mamae', nome: 'PPV Mamãe Cuidadosa', publico: 'Gestante', doses: 5, icone: 'assets/mascote-gestante.webp', destaque: null, pneumo: false, itens: ['dTpa: 1 dose', 'Influenza quadrivalente: 1 dose', 'Abrysvo VSR: 1 dose'], precos: { fixo: [2787, 1899] } },
+    { id: 'ppv-papai', nome: 'PPV Papai Cuidadoso', publico: 'Adulto', doses: 5, icone: 'assets/mascote-adulta.webp', destaque: null, pneumo: false, itens: ['dTpa: 1 dose', 'Influenza quadrivalente: 1 dose', 'Febre amarela Stamaril: 1 dose', 'Hepatite A+B Twinrix: 3 doses'], precos: { fixo: [1355, 1135] } },
+    { id: 'ppv-atleta', nome: 'PPV Atleta Saudável', publico: 'Adulto', doses: 15, icone: 'assets/mascote-heroi.webp', destaque: null, pneumo: false, itens: ['dTpa: 1 dose', 'Influenza quadrivalente: 1 dose', 'Febre amarela Stamaril: 1 dose', 'Hepatite A adulto: 2 doses', 'Twinrix Hepatite A+B: 3 doses', 'Tríplice viral: 2 doses', 'Meningocócica B: 2 doses', 'Meningocócica ACWY: 1 dose', 'HPV Gardasil 9: 3 doses'], precos: { fixo: [6736, 6146] } },
+    { id: 'ppv-hpv', nome: 'PPV HPV Nonavalente', publico: 'Combo 3 doses', doses: 3, icone: 'assets/mascote-heroi.webp', destaque: null, pneumo: false, itens: ['Gardasil 9 HPV: 3 doses'], precos: { fixo: [3987, 3747] } },
+    { id: 'ppv-senior', nome: 'PPV Mais Amor Sênior VIP', publico: '60+', doses: 9, icone: 'assets/mascote-idoso.webp', destaque: null, pneumo: false, itens: ['Influenza quadrivalente: 1 dose', 'Pneumo 20V: 1 dose', 'Meningocócica ACWY: 1 dose', 'dTpa: 1 dose', 'Febre amarela Stamaril: 1 dose', 'Shingrix Herpes Zóster: 2 doses', 'Arexvy VSR: 1 dose'], precos: { fixo: [7081, 6369] } },
+    { id: 'ppv-zoster', nome: 'PPV Combo Zóster', publico: 'Combo 2 doses', doses: 2, icone: 'assets/mascote-idoso.webp', destaque: null, pneumo: false, itens: ['Shingrix Herpes Zóster: 2 doses'], precos: { fixo: [2518, 2310] } },
   ];
 
   /* ---------- Calendário do bebê (mês a mês) ----------
@@ -825,7 +825,7 @@
         '',
         'Nome: ' + nome,
         'WhatsApp: ' + whats,
-        'Unidade para atendimento: ' + unidade,
+        'Unidade para atendimento: ' + unidade.replace(' — ', ', '),
         '',
         'Itens da reserva:',
       ];
@@ -833,7 +833,7 @@
         var r = resolve(i.id);
         if (!r) return;
         var preco = r.pn == null ? 'valor no atendimento' : fmt(r.pn) + (i.qty > 1 ? ' cada' : '');
-        linhas.push('• ' + r.nome + ' (x' + i.qty + ') — ' + preco);
+        linhas.push('• ' + r.nome + ' (x' + i.qty + '): ' + preco);
       });
       if (t.tn > 0) {
         linhas.push('');

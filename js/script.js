@@ -191,7 +191,7 @@
       const sigla = uf ? uf.textContent.trim() : '';
 
       let local = nome;
-      if (cid) local += ' - ' + cid;
+      if (cid) local += ', ' + cid;
       if (sigla) local += '/' + sigla;
 
       // unidade que ainda não abriu pede outra mensagem: falar em "agendamento"

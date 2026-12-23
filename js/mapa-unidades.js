@@ -56,7 +56,7 @@
 
   function popup(u) {
     var local = u.bairro !== u.cidade
-      ? u.bairro + ' - ' + u.cidade + '/' + u.uf
+      ? u.bairro + ', ' + u.cidade + '/' + u.uf
       : u.cidade + '/' + u.uf;
 
     var destino = encodeURIComponent(('Amo Vacinas ' + u.bairro + ' ' + u.cidade + ' ' + u.uf).replace(/\s+/g, ' '));

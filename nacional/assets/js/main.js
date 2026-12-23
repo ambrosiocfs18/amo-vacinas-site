@@ -251,7 +251,6 @@
     {"nome": "Anápolis - GO", "rotulo": "Anápolis/GO", "termos": ["anapolis"], "lat": -16.3281, "lng": -48.9534},
     {"nome": "Rio de Janeiro Barra - RJ", "rotulo": "Rio de Janeiro Barra/RJ", "termos": ["rio de janeiro", "barra da tijuca"], "lat": -23.0004, "lng": -43.3659},
     {"nome": "Macaé - RJ", "rotulo": "Macaé/RJ", "termos": ["macae"], "lat": -22.3708, "lng": -41.7869},
-    {"nome": "Campo Grande - MS", "rotulo": "Campo Grande/MS", "termos": ["campo grande"], "lat": -20.4697, "lng": -54.6201},
     {"nome": "Manaus - AM", "rotulo": "Manaus/AM", "termos": ["manaus"], "lat": -3.1190, "lng": -60.0217}
   ];
   function normBusca(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }

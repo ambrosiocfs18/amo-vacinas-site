@@ -705,7 +705,7 @@ h2{font-size:clamp(1.7rem,2.6vw,2.5rem)}
 .regiao-breve{margin-top:1.35rem;padding:1rem .9rem .95rem;border-radius:1.3rem}
 .regiao-breve .regiao-titulo{margin-bottom:.4rem}
 .breve-intro{margin:0 auto .8rem;font-size:.93rem;line-height:1.45}
-.breve-grade{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.6rem;align-items:stretch}
+.breve-grade{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;align-items:stretch}
 #unidades-grade .breve-grade .em-breve-card{flex:none;height:100%}
 .em-breve-card .unidade-btn{padding:.68rem .45rem .62rem;gap:.38rem}
 .em-breve-card .unidade-selo{padding:.18rem .6rem;font-size:.64rem}

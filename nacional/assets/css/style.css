@@ -480,7 +480,7 @@ button{cursor:pointer}
 
 /* LP Nacional: cidades atendidas */
 .form-sub{margin:-.4rem 0 1rem;opacity:.92}
-.box.cidades{padding:2rem}
+.box.cidades{padding:2rem;min-width:0}
 .box.cidades p{margin:0 0 1.2rem;line-height:1.6}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:.55rem;margin:0 0 1.2rem;padding:0}
 .chips li{padding:.5rem 1rem;border-radius:999px;background:linear-gradient(145deg,#8b30d9,#5b21b6);color:#fff;font-weight:700}
